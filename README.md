@@ -1,5 +1,7 @@
 # Student Mental Health Screening
 
+**Live demo:** https://student-wellbeing-check.streamlit.app
+
 Can six questions give the same screening result as a standard eight-question depression form (PHQ-8)? This project trains a model on real student survey answers and tests it on people it has never seen.
 
 **This is a student project, not a diagnostic tool.** In India, Tele-MANAS offers free 24x7 support on 14416.
