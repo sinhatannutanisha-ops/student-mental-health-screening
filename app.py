@@ -7,6 +7,7 @@ import streamlit as st
 
 from model import MODEL, probability
 from questions import ANSWERS, QUESTIONS
+from tips import GENERAL, choose
 
 st.set_page_config(page_title="Student Wellbeing Check", page_icon="🌱")
 st.title("Student Wellbeing Check")
@@ -25,19 +26,29 @@ with check:
         if None in answers.values():
             st.warning("Please answer all six questions.")
         else:
-            chance = probability({q: ANSWERS.index(a) for q, a in answers.items()})
+            scores = {q: ANSWERS.index(a) for q, a in answers.items()}
+            chance = probability(scores)
             if chance >= 0.5:
-                st.subheader("It may help to talk to someone")
-                st.write("Your answers are similar to those of people who score above the screening cut-off. That doesn't mean you "
+                st.subheader("Your result: it may help to talk to someone")
+                st.warning("Your answers are similar to those of people who score above the screening cut-off. That doesn't mean you "
                          "have depression, but it's a good reason to talk to a counsellor, a doctor or someone you trust. "
                          "Your college counselling centre or Tele-MANAS (14416) is a good place to start.")
             else:
-                st.subheader("Your answers are below the screening cut-off")
-                st.write("A short form can miss things. If you don't feel like yourself, or this has been going on for a while, "
+                st.subheader("Your result: below the screening cut-off")
+                st.info("A short form can miss things. If you don't feel like yourself, or this has been going on for a while, "
                          "it's still worth talking to someone.")
             sure = max(chance, 1 - chance)
             st.caption("The model is " + ("fairly sure" if sure >= 0.9 else "not very sure") +
                        " that the full form would give the same result. Your answers are not saved.")
+            st.subheader("Small things that may help")
+            if chance >= 0.5:
+                st.write("Try these alongside talking to someone, not instead of it.")
+            for title, tip in choose(scores):
+                st.markdown(f"- **{title}:** {tip}")
+            for tip in GENERAL:
+                st.markdown(f"- {tip}")
+            st.write("If things don't get better in two weeks, or get worse, speak to a doctor or counsellor. "
+                     "If you ever feel unsafe, call **112** or **Tele-MANAS (14416)** right away.")
 
 with results:
     m = json.loads((Path(__file__).parent / "metrics.json").read_text())
