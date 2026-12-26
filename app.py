@@ -40,6 +40,9 @@ with check:
             sure = max(chance, 1 - chance)
             st.caption("The model is " + ("fairly sure" if sure >= 0.9 else "not very sure") +
                        " that the full form would give the same result. Your answers are not saved.")
+            st.caption("The questions and the cut-off of 10 come from the PHQ-8, a screening form developed and tested by medical "
+                       "researchers (Kroenke et al., Journal of Affective Disorders, 2009). This six-question version is a student "
+                       "project and has not been reviewed by doctors.")
             st.subheader("Small things that may help")
             if chance >= 0.5:
                 st.write("Try these alongside talking to someone, not instead of it.")
